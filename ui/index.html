@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Support — Live Slack Chat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>Website Support Chat</h1>
+      <div class="badges">
+        <span class="badge mode" id="mode">...</span>
+        <span class="badge" id="status">SSE Connected</span>
+      </div>
+    </div>
+    <div class="meta">
+      <div>You: <input id="username" value="Alice" /></div>
+      <div id="thread-info">Thread: <i>not started</i></div>
+    </div>
+    <div class="log" id="log">
+      <div class="empty" id="empty">Send a message to start a Slack thread.</div>
+    </div>
+    <form class="composer" id="form">
+      <input id="msg" placeholder="Write a message..." autocomplete="off" />
+      <button id="send" type="submit">Send</button>
+    </form>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
