@@ -12,6 +12,7 @@ async fn main() {
     let slack_bot_token = read_env("SLACK_BOT_TOKEN");
     let slack_app_token = read_env("SLACK_APP_TOKEN");
     let channel_id = read_env("SLACK_CHANNEL_ID");
+    let host = read_env("APP_HOST").unwrap_or_else(|| "127.0.0.1".to_string());
     let port = read_env("APP_PORT").unwrap_or_else(|| "3199".to_string());
 
     let state = AppState::new(slack_bot_token, slack_app_token, channel_id);
@@ -29,7 +30,7 @@ async fn main() {
     };
 
     let app = build_router(state);
-    let addr = format!("127.0.0.1:{port}");
+    let addr = format!("{host}:{port}");
     let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
     println!("Slack Web Chat Demo running on http://{addr} [{mode}]");
     println!("  Website chat:    http://{addr}/?user=Alice");
