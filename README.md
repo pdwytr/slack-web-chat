@@ -65,6 +65,20 @@ slack-web-chat-demo/
 - Echo-loop prevention (`bot_id` ignored), subtype filtering, top-level chatter ignored, and channel isolation
 - UI pages and static assets (`/`, `/slack`, `/static/styles.css`, `/static/app.js`) serve cleanly
 
+## Session & Thread Persistence
+
+Current behavior (in-memory prototype):
+
+- **Refreshing the same tab:** Keeps the thread (the session ID is stored in `sessionStorage` and history reloads from `/history/{session_id}`).
+- **Closing the tab and reopening:** Starts a new Slack thread because `sessionStorage` is cleared when the tab closes.
+- **Reopening a specific thread via URL:** Supported by passing `?session=<id>` in the URL (for example `/?user=Alice&session=alice-123`) as long as the server has not restarted.
+- **Server restart:** Thread mappings (`session_id <-> thread_ts`) and message history are currently stored in memory only, so restarting the server resets them.
+
+To make threads persist across closing the browser and server restarts:
+
+1. **Browser:** Switch `sessionStorage` to `localStorage` (and/or write `?session=...` into the URL bar so threads are bookmarkable).
+2. **Server:** Persist `session_id <-> thread_ts` and message history in SQLite (or DynamoDB), or fetch prior thread messages from Slack via `conversations.replies`.
+
 ## Hosting on AWS
 
 - **Fastest path (minimal changes):** Run the compiled Rust binary on a small **EC2 `t4g.micro`** (or **AWS App Runner**) behind HTTPS, plus SQLite or DynamoDB to persist `session_id <-> thread_ts` across restarts.
